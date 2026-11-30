@@ -332,7 +332,6 @@ class TestVesuvioCalibrationFit(unittest.TestCase):
 
         estimated_positions = alg._estimate_bragg_peak_positions()
         np.testing.assert_almost_equal([9629.84, 13619.43, 15727.03], estimated_positions.flatten().tolist(), 0.01)
-        print(estimated_positions)
 
     @patch("mvesuvio.calibrate_fit.mtd")
     def test_check_nans_false(self, mock_mtd):

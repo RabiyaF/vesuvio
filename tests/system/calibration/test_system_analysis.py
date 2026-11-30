@@ -27,15 +27,12 @@ class TestEVSCalibrationAnalysis(EVSCalibrationTest):
         test_directory = path.dirname(path.dirname(path.dirname(__file__)))
         self._parameter_file = path.join(test_directory, "data", "calibration", "IP0005.par")
         self._calibrated_params = self.load_ip_file()
+
         self._iterations = 1
         self._alg = None
-
-        # Switches set to none and activated when configuring each calibration load.
-        self._L0_fit_active = None
         self._E1_fit_active = None
-        self._current_run = None
+        self._L0_fit = False
 
-        self._L0_fit = [False]
         self._run_calibration_fit = EVSCalibrationAnalysis._run_calibration_fit
         self._run_calibration_fit_patcher = patch.object(
             EVSCalibrationAnalysis,
@@ -169,7 +166,7 @@ class TestEVSCalibrationAnalysis(EVSCalibrationTest):
     def test_copper_with_l0_calc(self):
         self._setup_copper_test()
         self._load_l0_workspaces()
-        self._L0_fit = [True, True, True, False, False, False]
+        self._L0_fit = True
         self._output_workspace = "copper_analysis_test"
         self._mode = [Mode.FOIL_OUT, Mode.FOIL_OUT, Mode.FOIL_OUT, Mode.FOIL_OUT, Mode.SINGLE_DIFFERENCE, Mode.SINGLE_DIFFERENCE]
         self._spec_range = [
@@ -180,7 +177,6 @@ class TestEVSCalibrationAnalysis(EVSCalibrationTest):
             EVSGlobals.BACKSCATTERING_RANGE,
             EVSGlobals.FRONTSCATTERING_RANGE,
         ]
-        self._E1_fit = [False, False, False, False, True, True]
 
         params_table = self._run_evs_calibration_analysis()
 
@@ -199,7 +195,6 @@ class TestEVSCalibrationAnalysis(EVSCalibrationTest):
         self._iterations = 2
         self._mode = [Mode.FOIL_OUT, Mode.SINGLE_DIFFERENCE, Mode.SINGLE_DIFFERENCE]
         self._spec_range = [EVSGlobals.DETECTOR_RANGE, EVSGlobals.BACKSCATTERING_RANGE, EVSGlobals.FRONTSCATTERING_RANGE]
-        self._E1_fit = [False, True, True]
         self._output_workspace = "copper_analysis_test"
 
         params_table = self._run_evs_calibration_analysis()
@@ -356,7 +351,7 @@ class TestEVSCalibrationAnalysis(EVSCalibrationTest):
             "Mass": self._mass,
             "DSpacings": self._d_spacings,
             "Iterations": self._iterations,
-            "CalculateL0": True in self._L0_fit,
+            "CalculateL0": self._L0_fit,
         }
 
         self._alg = create_algorithm("EVSCalibrationAnalysis", **args)

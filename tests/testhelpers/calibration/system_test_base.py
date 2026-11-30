@@ -11,9 +11,9 @@ from mvesuvio.util.calibration_helpers import EVSGlobals
 
 
 class TestConstants:
-    D_SPACINGS_COPPER: ClassVar[list[float]] = [2.0865, 1.807, 1.278, 1.0897]
-    D_SPACINGS_LEAD: ClassVar[list[float]] = [1.489, 1.750, 2.475, 2.858]
-    D_SPACINGS_NIOBIUM: ClassVar[list[float]] = [2.3356, 1.6515, 1.3484, 1.1678]
+    D_SPACINGS_COPPER: ClassVar[list[float]] = np.array([2.0865, 1.807, 1.278, 1.0897])
+    D_SPACINGS_LEAD: ClassVar[list[float]] = np.array([1.489, 1.750, 2.475, 2.858])
+    D_SPACINGS_NIOBIUM: ClassVar[list[float]] = np.array([2.3356, 1.6515, 1.3484, 1.1678])
 
     MASS_COPPER: ClassVar[float] = 63.546
     MASS_LEAD: ClassVar[float] = 207.19
@@ -29,52 +29,45 @@ class EVSCalibrationTest(unittest.TestCase):
         param_names = ["spectrum", "theta", "t0", "L0", "L1"]
         file_data = np.loadtxt(self._parameter_file, skiprows=3, usecols=[0, 2, 3, 4, 5], unpack=True)
 
-        params = {}
-        for name, column in zip(param_names, file_data):
-            params[name] = column
-
-        return params
+        return dict(zip(param_names, file_data))
 
     def _setup_copper_test(self):
         self._selected_mode = Mode.FOIL_OUT.value
         self._selected_spec_range = EVSGlobals.DETECTOR_RANGE
         self._E1_fit_active = False
-        self._L0_fit_active = False
         self._run_range = self._load_group_ws([17087, 17088])
         self._background = self._load_group_ws([17086])
         self._load_e1_workspaces([17087, 17088])
         #  Mass of copper in amu
         self._mass = TestConstants.MASS_COPPER
         #  d-spacings of a copper sample
-        self._d_spacings = np.array(TestConstants.D_SPACINGS_COPPER)
+        self._d_spacings = TestConstants.D_SPACINGS_COPPER
         self._energy_estimates = np.array(EVSGlobals.ENERGY_ESTIMATE)
 
     def _setup_lead_test(self):
         self._selected_mode = Mode.FOIL_OUT.value
         self._selected_spec_range = EVSGlobals.DETECTOR_RANGE
         self._E1_fit_active = False
-        self._L0_fit_active = False
         self._run_range = self._load_group_ws([17083, 17084])
         self._background = self._load_group_ws([17086])
         self._load_e1_workspaces([17083, 17084])
         #  Mass of a lead in amu
         self._mass = TestConstants.MASS_LEAD
         #  d-spacings of a lead sample
-        self._d_spacings = np.array(TestConstants.D_SPACINGS_LEAD)
+        self._d_spacings = TestConstants.D_SPACINGS_LEAD
         self._energy_estimates = np.array(EVSGlobals.ENERGY_ESTIMATE)
 
     def _setup_niobium_test(self):
         self._selected_mode = Mode.FOIL_OUT.value
         self._selected_spec_range = EVSGlobals.DETECTOR_RANGE
         self._E1_fit_active = False
-        self._L0_fit_active = False
         self._run_range = self._load_group_ws([17089, 17090, 17091])
         self._background = self._load_group_ws([17086])
         self._load_e1_workspaces([17089, 17090, 17091])
         #  Mass of a lead in amu
         self._mass = TestConstants.MASS_NIOBIUM
         #  d-spacings of a lead sample
-        self._d_spacings = np.array(TestConstants.D_SPACINGS_NIOBIUM)
+        self._d_spacings = TestConstants.D_SPACINGS_NIOBIUM
         self._energy_estimates = np.array(EVSGlobals.ENERGY_ESTIMATE)
 
     def _setup_uranium_test(self):
@@ -120,7 +113,7 @@ class EVSCalibrationTest(unittest.TestCase):
         return None if self._E1_fit_active else self._background
 
     def _get_d_spacings(self):
-        return [] if (self._E1_fit_active or self._L0_fit_active) else self._d_spacings
+        return [] if self._E1_fit_active else self._d_spacings
 
     def _load_file(self, sample_no, output_name):
         for load_method in (self._load_file_vesuvio, self._load_file_raw):
@@ -156,6 +149,3 @@ class EVSCalibrationTest(unittest.TestCase):
             EnableLogging=False,
         )
         ConvertToDistribution(output_name, EnableLogging=False)
-
-    def tearDown(self):
-        mtd.clear()

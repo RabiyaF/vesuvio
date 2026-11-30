@@ -135,7 +135,6 @@ class TestAnalysisHelpers(unittest.TestCase):
         ip_file_path = Path(__file__).parent.parent.parent / "data/analysis/unit/ip_example.par"
         ip = load_instrument_params(ip_file_path, np.array([5, 6, 7, 8]))
 
-        print(str(ip).replace("\n", ",\n"))
         expected_ip = np.array(
             [
                 [5.0, 5.0, 133.892, -0.2, 11.005, 0.587558],
