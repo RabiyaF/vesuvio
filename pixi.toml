@@ -68,7 +68,3 @@ platforms = ["linux-64"]
 vesuvio-developer = ["mvesuvio", "developer"]
 conda-builder = ["conda-builder"]
 pypi-builder = ["pypi-builder"]
-
-
-
-

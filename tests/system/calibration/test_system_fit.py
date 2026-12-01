@@ -22,7 +22,7 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
         AlgorithmFactory.subscribe(EVSCalibrationFit)
 
     def setUp(self):
-        self._function = FitFunction.VOIGT
+        self._function = FitFunction.VOIGT.value
         test_directory = path.dirname(path.dirname(path.dirname(__file__)))
         self._parameter_file = path.join(test_directory, "data", "calibration", "IP0005.par")
         self._calibrated_params = self.load_ip_file()
@@ -31,7 +31,6 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
         self._alg = None
         self._E1_fit_active = None
 
-        # Lists in order of call of EVSCalibrationFit in the EVSCalibrationAnalysis function
         self._mode = None
         self._spec_range = [EVSGlobals.FRONTSCATTERING_RANGE]
 

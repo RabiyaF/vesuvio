@@ -32,7 +32,7 @@ class EVSCalibrationTest(unittest.TestCase):
         return dict(zip(param_names, file_data))
 
     def _setup_copper_test(self):
-        self._selected_mode = Mode.FOIL_OUT.value
+        self._mode = Mode.FOIL_OUT.value
         self._selected_spec_range = EVSGlobals.DETECTOR_RANGE
         self._E1_fit_active = False
         self._run_range = self._load_group_ws([17087, 17088])
@@ -45,7 +45,7 @@ class EVSCalibrationTest(unittest.TestCase):
         self._energy_estimates = np.array(EVSGlobals.ENERGY_ESTIMATE)
 
     def _setup_lead_test(self):
-        self._selected_mode = Mode.FOIL_OUT.value
+        self._mode = Mode.FOIL_OUT.value
         self._selected_spec_range = EVSGlobals.DETECTOR_RANGE
         self._E1_fit_active = False
         self._run_range = self._load_group_ws([17083, 17084])
@@ -58,7 +58,7 @@ class EVSCalibrationTest(unittest.TestCase):
         self._energy_estimates = np.array(EVSGlobals.ENERGY_ESTIMATE)
 
     def _setup_niobium_test(self):
-        self._selected_mode = Mode.FOIL_OUT.value
+        self._mode = Mode.FOIL_OUT.value
         self._selected_spec_range = EVSGlobals.DETECTOR_RANGE
         self._E1_fit_active = False
         self._run_range = self._load_group_ws([17089, 17090, 17091])
@@ -78,7 +78,7 @@ class EVSCalibrationTest(unittest.TestCase):
         self._energy_estimates.sort()
 
     def _load_uranium_fit_workspaces(self, samples, backgrounds, spectrum_range):
-        self._selected_mode = Mode.FOIL_OUT.value
+        self._mode = Mode.FOIL_OUT.value
         self._selected_spec_range = spectrum_range
         self._run_range = self._load_group_ws(samples, "_uranium_sample")
         self._background = self._load_group_ws(backgrounds, "_uranium_background")
@@ -94,14 +94,14 @@ class EVSCalibrationTest(unittest.TestCase):
         return group
 
     def _load_e1_workspaces(self, run_numbers):
-        self._selected_mode = Mode.SINGLE_DIFFERENCE.value
+        self._mode = Mode.SINGLE_DIFFERENCE.value
         self._selected_spec_range = EVSGlobals.BACKSCATTERING_RANGE
         self._backscattering_samples = self._load_group_ws(run_numbers, "_back")
         self._selected_spec_range = EVSGlobals.FRONTSCATTERING_RANGE
         self._frontscattering_samples = self._load_group_ws(run_numbers, "_front")
 
     def _load_l0_workspaces(self):
-        self._selected_mode = Mode.FOIL_OUT.value
+        self._mode = Mode.FOIL_OUT.value
         self._selected_spec_range = EVSGlobals.FRONTSCATTERING_RANGE
         self._uranium_front_samples = self._load_group_ws(EVSGlobals.U_FRONTSCATTERING_SAMPLE, "_u_front")
         self._uranium_front_background = self._load_group_ws(EVSGlobals.U_FRONTSCATTERING_BACKGROUND, "_u_front_background")
@@ -131,7 +131,7 @@ class EVSCalibrationTest(unittest.TestCase):
         filename = str(path.join(test_directory, "data", "calibration", f"{prefix}{sample_no}.raw"))
         LoadVesuvio(
             Filename=filename,
-            Mode=self._selected_mode,
+            Mode=self._mode,
             OutputWorkspace=output_name,
             SpectrumList=f"{self._selected_spec_range[0]:d}-{self._selected_spec_range[1]:d}",
             EnableLogging=False,

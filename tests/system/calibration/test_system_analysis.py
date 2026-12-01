@@ -9,7 +9,7 @@ from mantid.simpleapi import mtd
 
 from mvesuvio.calibrate_analysis import EVSCalibrationAnalysis
 from mvesuvio.calibrate_fit import EVSCalibrationFit
-from mvesuvio.globals import Mode, PeakType, SharedParameterFitType
+from mvesuvio.globals import PeakType, SharedParameterFitType
 from mvesuvio.util.calibration_helpers import EVSGlobals
 from tests.testhelpers.calibration.algorithms import create_algorithm
 from tests.testhelpers.calibration.system_test_base import EVSCalibrationTest, TestConstants
@@ -168,7 +168,6 @@ class TestEVSCalibrationAnalysis(EVSCalibrationTest):
         self._load_l0_workspaces()
         self._L0_fit = True
         self._output_workspace = "copper_analysis_test"
-        self._mode = [Mode.FOIL_OUT, Mode.FOIL_OUT, Mode.FOIL_OUT, Mode.FOIL_OUT, Mode.SINGLE_DIFFERENCE, Mode.SINGLE_DIFFERENCE]
         self._spec_range = [
             EVSGlobals.FRONTSCATTERING_RANGE,
             EVSGlobals.FRONTSCATTERING_RANGE,
@@ -193,7 +192,6 @@ class TestEVSCalibrationAnalysis(EVSCalibrationTest):
     def test_copper_with_multiple_iterations(self):
         self._setup_copper_test()
         self._iterations = 2
-        self._mode = [Mode.FOIL_OUT, Mode.SINGLE_DIFFERENCE, Mode.SINGLE_DIFFERENCE]
         self._spec_range = [EVSGlobals.DETECTOR_RANGE, EVSGlobals.BACKSCATTERING_RANGE, EVSGlobals.FRONTSCATTERING_RANGE]
         self._output_workspace = "copper_analysis_test"
 
@@ -270,7 +268,7 @@ class TestEVSCalibrationAnalysis(EVSCalibrationTest):
             }
         )
         self._assert_parameters_match_expected(params_table, detector_specific_r_tols)
-        self._assert_E1_parameters_match_expected(params_table, 3e-3, "Both")
+        self._assert_E1_parameters_match_expected(params_table, 3e-3, SharedParameterFitType.BOTH.value)
 
     def _run_calibration_fit_with_local_workspaces(self, algorithm, **kwargs):
         spectrum_range = kwargs["SpectrumRange"]
