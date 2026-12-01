@@ -3,7 +3,7 @@ name = "mvesuvio"
 channels = ["conda-forge", "mantid/label/nightly"]
 platforms = ["linux-64",
              "win-64",
-             { platform = "osx-arm64", macos = "14.0" }]
+             { subdir = "osx-arm64", macos = "14.0" }]
 description = "Analyse Vesuvio instrument data"
 
 [dependencies]
