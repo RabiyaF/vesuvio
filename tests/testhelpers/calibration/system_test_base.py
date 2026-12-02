@@ -25,10 +25,10 @@ class TestConstants:
 
 
 class EVSCalibrationTest(unittest.TestCase):
-    def load_ip_file(self):
+    @staticmethod
+    def load_ip_file(parameter_file):
         param_names = ["spectrum", "theta", "t0", "L0", "L1"]
-        file_data = np.loadtxt(self._parameter_file, skiprows=3, usecols=[0, 2, 3, 4, 5], unpack=True)
-
+        file_data = np.loadtxt(parameter_file, skiprows=3, usecols=[0, 2, 3, 4, 5], unpack=True)
         return dict(zip(param_names, file_data))
 
     def _setup_copper_test(self):
@@ -43,6 +43,7 @@ class EVSCalibrationTest(unittest.TestCase):
         #  d-spacings of a copper sample
         self._d_spacings = TestConstants.D_SPACINGS_COPPER
         self._energy_estimates = np.array(EVSGlobals.ENERGY_ESTIMATE)
+        self._function = FitFunction.VOIGT.value
 
     def _setup_lead_test(self):
         self._mode = Mode.FOIL_OUT.value
@@ -56,6 +57,7 @@ class EVSCalibrationTest(unittest.TestCase):
         #  d-spacings of a lead sample
         self._d_spacings = TestConstants.D_SPACINGS_LEAD
         self._energy_estimates = np.array(EVSGlobals.ENERGY_ESTIMATE)
+        self._function = FitFunction.VOIGT.value
 
     def _setup_niobium_test(self):
         self._mode = Mode.FOIL_OUT.value
@@ -69,8 +71,11 @@ class EVSCalibrationTest(unittest.TestCase):
         #  d-spacings of a lead sample
         self._d_spacings = TestConstants.D_SPACINGS_NIOBIUM
         self._energy_estimates = np.array(EVSGlobals.ENERGY_ESTIMATE)
+        self._function = FitFunction.VOIGT.value
 
     def _setup_uranium_test(self):
+        self._E1_fit_active = None
+        self._spec_range = [EVSGlobals.FRONTSCATTERING_RANGE]
         self._function = FitFunction.GAUSSIAN.value
         self._mass = EVSGlobals.U_MASS
         self._d_spacings = []

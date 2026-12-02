@@ -8,7 +8,7 @@ from scipy.constants import h as planck_constant
 from scipy.constants import m_n as neutron_mass
 
 from mvesuvio.calibrate_fit import EVSCalibrationFit
-from mvesuvio.globals import FitFunction, Mode, PeakType
+from mvesuvio.globals import Mode, PeakType
 from mvesuvio.util.calibration_helpers import EVSGlobals, EVSMiscFunctions
 from tests.testhelpers.calibration.algorithms import create_algorithm
 from tests.testhelpers.calibration.system_test_base import EVSCalibrationTest, TestConstants
@@ -21,21 +21,21 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
         # Register Algorithm
         AlgorithmFactory.subscribe(EVSCalibrationFit)
 
-    def setUp(self):
-        self._function = FitFunction.VOIGT.value
         test_directory = path.dirname(path.dirname(path.dirname(__file__)))
-        self._parameter_file = path.join(test_directory, "data", "calibration", "IP0005.par")
-        self._calibrated_params = self.load_ip_file()
+        cls._parameter_file = path.join(test_directory, "data", "calibration", "IP0005.par")
+        cls._calibrated_params = cls.load_ip_file(cls._parameter_file)
 
+    def setUp(self):
+        self._output_workspace = None
+        self._run_range = None
         self._energy_estimates = None
-        self._alg = None
+        self._function = None
+        self._mode = None
+        self._spec_range = None
         self._E1_fit_active = None
 
-        self._mode = None
-        self._spec_range = [EVSGlobals.FRONTSCATTERING_RANGE]
-
     def test_fit_bragg_peaks_copper(self):
-        self._spec_range = [EVSGlobals.DETECTOR_RANGE]
+        self._spec_range = EVSGlobals.DETECTOR_RANGE
         self._setup_copper_test()
         self._output_workspace = "copper_bragg_peak_fit"
 
@@ -44,7 +44,7 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
         self._assert_fitted_positions_match_expected(expected_values, params_table, {15: TestConstants.IGNORE_DETECTOR})
 
     def test_fit_bragg_peaks_lead(self):
-        self._spec_range = [EVSGlobals.DETECTOR_RANGE]
+        self._spec_range = EVSGlobals.DETECTOR_RANGE
         self._setup_lead_test()
         self._output_workspace = "lead_bragg_peak_fit"
 
@@ -55,6 +55,7 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
         )
 
     def test_fit_peaks_copper_E1(self):
+        self._spec_range = EVSGlobals.FRONTSCATTERING_RANGE
         self._setup_copper_test()
         self._E1_fit_active = True
         self._run_range = self._frontscattering_samples
@@ -66,6 +67,7 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
         self._assert_fitted_positions_match_expected(expected_values, params_table, {38: 0.12})
 
     def test_fit_peaks_lead_E1(self):
+        self._spec_range = EVSGlobals.FRONTSCATTERING_RANGE
         self._setup_lead_test()
         self._E1_fit_active = True
         self._run_range = self._frontscattering_samples
@@ -78,7 +80,7 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
 
     def test_fit_frontscattering_uranium(self):
         self._setup_uranium_test()
-        self._spec_range = [EVSGlobals.FRONTSCATTERING_RANGE]
+        self._spec_range = EVSGlobals.FRONTSCATTERING_RANGE
         self._load_uranium_fit_workspaces(
             EVSGlobals.U_FRONTSCATTERING_SAMPLE,
             EVSGlobals.U_FRONTSCATTERING_BACKGROUND,
@@ -92,7 +94,7 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
 
     def test_fit_backscattering_uranium(self):
         self._setup_uranium_test()
-        self._spec_range = [EVSGlobals.BACKSCATTERING_RANGE]
+        self._spec_range = EVSGlobals.BACKSCATTERING_RANGE
         self._load_uranium_fit_workspaces(
             EVSGlobals.U_BACKSCATTERING_SAMPLE,
             EVSGlobals.U_BACKSCATTERING_BACKGROUND,
@@ -142,7 +144,7 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
             "CreateOutput": False,
             "Function": self._function,
             "Mode": self._mode,
-            "SpectrumRange": self._spec_range[0],
+            "SpectrumRange": self._spec_range,
             "PeakType": peak_type,
         }
 
@@ -172,8 +174,8 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
         Using the calibrated values to calculate the expected
         position of the L0/L1/E1 peak in time of flight.
         """
-        lower = self._spec_range[0][0] - EVSGlobals.DETECTOR_RANGE[0]
-        upper = self._spec_range[0][1] - EVSGlobals.DETECTOR_RANGE[0] + 1
+        lower = self._spec_range[0] - EVSGlobals.DETECTOR_RANGE[0]
+        upper = self._spec_range[1] - EVSGlobals.DETECTOR_RANGE[0] + 1
 
         L0 = self._calibrated_params["L0"][lower:upper]
         L1 = self._calibrated_params["L1"][lower:upper]
