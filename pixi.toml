@@ -36,6 +36,7 @@ coverage = "*"
 coveralls = "*"
 versioningit = "*"
 pytest = "*"
+pytest-xdist = "*"
 
 [feature.developer.tasks]
 test = "PYTHONPATH=src python -m unittest discover -s tests -t ."
@@ -45,7 +46,7 @@ test-analysis-unit = "PYTHONPATH=src python -m unittest discover -s tests/unit/a
 test-analysis-system = "PYTHONPATH=src python -m unittest discover -s tests/system/analysis -t ."
 test-calibration-unit = "PYTHONPATH=src python -m unittest discover -s tests/unit/calibration -t ."
 test-calibration-system = "PYTHONPATH=src python -m unittest discover -s tests/system/calibration -t ."
-test-calibration-system-parallel = "PYTHONPATH=src python -m pytest tests/system/calibration -n 8 --dist worksteal --durations=10"
+test-calibration-system-parallel = "PYTHONPATH=src python -m pytest tests/system/calibration -n 2 --dist worksteal --durations=10"
 test-unit-coverage = "PYTHONPATH=src coverage run -m unittest discover -s tests/unit -t . && coverage report"
 default-analysis-inputs = "PYTHONPATH=src python src/mvesuvio/default_config/experiment_template/run_reduction.py"
 lint = "ruff check"
