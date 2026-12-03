@@ -23,11 +23,11 @@ class TestEVSCalibrationAnalysis(EVSCalibrationTest):
         AlgorithmFactory.subscribe(EVSCalibrationFit)
         AlgorithmFactory.subscribe(EVSCalibrationAnalysis)
 
-        test_directory = path.dirname(path.dirname(path.dirname(__file__)))
-        cls._parameter_file = path.join(test_directory, "data", "calibration", "IP0005.par")
-        cls._calibrated_params = cls.load_ip_file(cls._parameter_file)
-
     def setUp(self):
+        test_directory = path.dirname(path.dirname(path.dirname(__file__)))
+        self._parameter_file = path.join(test_directory, "data", "calibration", "IP0005.par")
+        self._calibrated_params = self.load_ip_file(self._parameter_file)
+
         self._output_workspace = None
         self._run_range = None
         self._background = None

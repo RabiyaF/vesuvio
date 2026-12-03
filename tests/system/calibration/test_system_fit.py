@@ -21,11 +21,11 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
         # Register Algorithm
         AlgorithmFactory.subscribe(EVSCalibrationFit)
 
-        test_directory = path.dirname(path.dirname(path.dirname(__file__)))
-        cls._parameter_file = path.join(test_directory, "data", "calibration", "IP0005.par")
-        cls._calibrated_params = cls.load_ip_file(cls._parameter_file)
-
     def setUp(self):
+        test_directory = path.dirname(path.dirname(path.dirname(__file__)))
+        self._parameter_file = path.join(test_directory, "data", "calibration", "IP0005.par")
+        self._calibrated_params = self.load_ip_file(self._parameter_file)
+
         self._output_workspace = None
         self._run_range = None
         self._energy_estimates = None
@@ -179,7 +179,7 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
         thetas = self._calibrated_params["theta"][lower:upper]
         r_theta = EVSMiscFunctions.calculate_r_theta(self._mass, thetas)
 
-        t0 /= 1e6
+        t0 = t0 / 1e6
 
         energy_estimates = np.copy(self._energy_estimates)
         energy_estimates = energy_estimates.reshape(1, energy_estimates.size).T
@@ -201,7 +201,7 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
         t0 = self._calibrated_params["t0"]
         thetas = self._calibrated_params["theta"]
 
-        t0 /= 1e6
+        t0 = t0 / 1e6
 
         d_spacings = np.copy(self._d_spacings)
         d_spacings.sort()
