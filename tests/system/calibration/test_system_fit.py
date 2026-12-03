@@ -35,7 +35,6 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
         self._E1_fit_active = None
 
     def test_fit_bragg_peaks_copper(self):
-        self._spec_range = EVSGlobals.DETECTOR_RANGE
         self._setup_copper_test()
         self._output_workspace = "copper_bragg_peak_fit"
 
@@ -44,7 +43,6 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
         self._assert_fitted_positions_match_expected(expected_values, params_table, {15: TestConstants.IGNORE_DETECTOR})
 
     def test_fit_bragg_peaks_lead(self):
-        self._spec_range = EVSGlobals.DETECTOR_RANGE
         self._setup_lead_test()
         self._output_workspace = "lead_bragg_peak_fit"
 
@@ -55,24 +53,24 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
         )
 
     def test_fit_peaks_copper_E1(self):
-        self._spec_range = EVSGlobals.FRONTSCATTERING_RANGE
         self._setup_copper_test()
         self._E1_fit_active = True
         self._run_range = self._frontscattering_samples
         self._output_workspace = "copper_peak_fit"
         self._mode = Mode.SINGLE_DIFFERENCE
+        self._spec_range = EVSGlobals.FRONTSCATTERING_RANGE
 
         expected_values = self._calculate_energy_peak_positions()
         params_table = self._run_evs_calibration_fit(PeakType.RECOIL.value)
         self._assert_fitted_positions_match_expected(expected_values, params_table, {38: 0.12})
 
     def test_fit_peaks_lead_E1(self):
-        self._spec_range = EVSGlobals.FRONTSCATTERING_RANGE
         self._setup_lead_test()
         self._E1_fit_active = True
         self._run_range = self._frontscattering_samples
         self._output_workspace = "lead_peak_fit"
         self._mode = Mode.SINGLE_DIFFERENCE
+        self._spec_range = EVSGlobals.FRONTSCATTERING_RANGE
 
         expected_values = self._calculate_energy_peak_positions()
         params_table = self._run_evs_calibration_fit(PeakType.RECOIL.value)
@@ -80,7 +78,6 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
 
     def test_fit_frontscattering_uranium(self):
         self._setup_uranium_test()
-        self._spec_range = EVSGlobals.FRONTSCATTERING_RANGE
         self._load_uranium_fit_workspaces(
             EVSGlobals.U_FRONTSCATTERING_SAMPLE,
             EVSGlobals.U_FRONTSCATTERING_BACKGROUND,
@@ -94,7 +91,6 @@ class TestEVSCalibrationFit(EVSCalibrationTest):
 
     def test_fit_backscattering_uranium(self):
         self._setup_uranium_test()
-        self._spec_range = EVSGlobals.BACKSCATTERING_RANGE
         self._load_uranium_fit_workspaces(
             EVSGlobals.U_BACKSCATTERING_SAMPLE,
             EVSGlobals.U_BACKSCATTERING_BACKGROUND,
