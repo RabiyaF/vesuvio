@@ -397,7 +397,10 @@ class EVSCalibrationAnalysis(PythonAlgorithm):
         masked_peak_centres /= 1e6
 
         sin_theta = ((masked_peak_centres - t0) * planck_constant) / (neutron_mass * d_spacings * 2 * (L0 + L1_nan_to_num))
-        theta = np.arcsin(sin_theta) * 2
+        # Masked arcsin excludes nonphysical fits, but NumPy can still warn
+        # when evaluating the underlying values outside [-1, 1].
+        with np.errstate(invalid="ignore"):
+            theta = np.arcsin(sin_theta) * 2
         theta = np.degrees(theta)
 
         masked_theta = np.nanmean(theta, axis=0)

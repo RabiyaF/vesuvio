@@ -45,4 +45,4 @@ jobs:
 
       - name: Run Vesuvio Calibration System Tests
         if: ${{ env.files-changed == 'true'}}
-        run: pixi run -e vesuvio-developer test-calibration-system
+        run: pixi run -e vesuvio-developer test-calibration-system-parallel

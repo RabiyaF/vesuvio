@@ -1102,7 +1102,7 @@ class EVSCalibrationFit(PythonAlgorithm):
                 peak_y = mtd[peak].readY(1)
                 peak_e = mtd[peak].readE(1)
 
-                index = int(np.where(data_x == peak_x[0])[0])
+                index = int(np.where(data_x == peak_x[0])[0].item())
                 data_y = peak_collection.dataY(j)
                 data_y[index : index + peak_y.size] = peak_y
 

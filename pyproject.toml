@@ -50,7 +50,14 @@ pythonpath = [
     "./src"
 ]
 testpaths = ["./tests"]
-filterwarnings = ["error"]
+filterwarnings = [
+    "error",
+    # Clearing all workspaces is intentional in calibration test teardown.
+    'ignore:Running ADS.clear\(\) also removes all hidden workspaces\.:Warning:tests.system.calibration',
+    # Keep calibration compatible with Mantid 6 while its workspace accessors
+    # are deprecated (but still supported) in Mantid 7.
+    'ignore:`MatrixWorkspace\.(read[XYE]|set[XYE]|data[YE])\(\)` is deprecated in Mantid 7\.0:DeprecationWarning:mvesuvio.calibrate_',
+]
 
 [tool.coverage.run]
 include = [
