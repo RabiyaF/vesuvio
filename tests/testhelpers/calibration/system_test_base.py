@@ -99,25 +99,21 @@ class EVSCalibrationTest(unittest.TestCase):
 
     def _load_e1_workspaces(self, run_numbers):
         self._mode = Mode.SINGLE_DIFFERENCE.value
-        # self._spec_range = EVSGlobals.BACKSCATTERING_RANGE
         self._backscattering_samples = self._load_group_ws(
             run_numbers=run_numbers, suffix="_back", spec_range=EVSGlobals.BACKSCATTERING_RANGE
         )
-        # self._spec_range = EVSGlobals.FRONTSCATTERING_RANGE
         self._frontscattering_samples = self._load_group_ws(
             run_numbers=run_numbers, suffix="_front", spec_range=EVSGlobals.FRONTSCATTERING_RANGE
         )
 
     def _load_l0_workspaces(self):
         self._mode = Mode.FOIL_OUT.value
-        # self._spec_range = EVSGlobals.FRONTSCATTERING_RANGE
         self._uranium_front_samples = self._load_group_ws(
             run_numbers=EVSGlobals.U_FRONTSCATTERING_SAMPLE, suffix="_u_front", spec_range=EVSGlobals.FRONTSCATTERING_RANGE
         )
         self._uranium_front_background = self._load_group_ws(
             run_numbers=EVSGlobals.U_FRONTSCATTERING_BACKGROUND, suffix="_u_front_background", spec_range=EVSGlobals.FRONTSCATTERING_RANGE
         )
-        # self._spec_range = EVSGlobals.BACKSCATTERING_RANGE
         self._uranium_back_samples = self._load_group_ws(
             run_numbers=EVSGlobals.U_BACKSCATTERING_SAMPLE, suffix="_u_back", spec_range=EVSGlobals.BACKSCATTERING_RANGE
         )
